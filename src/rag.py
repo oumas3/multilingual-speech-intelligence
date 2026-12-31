@@ -1,7 +1,8 @@
 from pathlib import Path
 from functools import lru_cache
 import re
-from chunking import create_chunksfrom pypdf import PdfReader
+from chunking import create_chunksfrom 
+pypdf import PdfReader
 
 from sentence_transformers import (
     SentenceTransformer,
@@ -58,48 +59,6 @@ def extract_pdf_text(pdf_path):
 # =================================================
 # CHUNKING
 # =================================================
-
-def create_chunks(
-    text,
-    chunk_size=500,
-    overlap=100
-):
-    chunks = []
-
-    start = 0
-
-    while start < len(text):
-        end = min(
-            start + chunk_size,
-            len(text)
-        )
-
-        # Try to finish at a sentence
-        if end < len(text):
-            sentence_end = text.rfind(
-                ".",
-                start,
-                end
-            )
-
-            if sentence_end > start:
-                end = sentence_end + 1
-
-        chunk = text[start:end].strip()
-
-        if chunk:
-            chunks.append(chunk)
-
-        if end >= len(text):
-            break
-
-        start = max(
-            end - overlap,
-            start + 1
-        )
-
-    return chunks
-
 
 # =================================================
 # KNOWLEDGE BASE
