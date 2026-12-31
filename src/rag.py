@@ -140,7 +140,7 @@ def retrieve_chunks(
     chunks = knowledge_base["chunks"]
     embeddings = knowledge_base["embeddings"]
 
-    question_embedding = get_embedding_model.encode(
+    question_embedding = get_embedding_model().encode(
         question,
         convert_to_tensor=True
     )
