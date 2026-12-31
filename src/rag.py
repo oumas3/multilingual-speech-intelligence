@@ -1,8 +1,8 @@
 from pathlib import Path
 from functools import lru_cache
 import re
+from chunking import create_chunksfrom pypdf import PdfReader
 
-from pypdf import PdfReader
 from sentence_transformers import (
     SentenceTransformer,
     CrossEncoder,
