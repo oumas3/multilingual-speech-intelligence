@@ -1,6 +1,7 @@
 # Multilingual Speech Intelligence
 
 An end-to-end AI system for **speech understanding, document-grounded question answering, and voice-based document interaction**.
+[![Python Tests](https://github.com/oumas3/multilingual-speech-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/oumas3/multilingual-speech-intelligence/actions/workflows/tests.yml)
 
 The project combines speech foundation models, semantic retrieval, CrossEncoder reranking, and grounded language generation in an interactive Streamlit application.
 
@@ -629,7 +630,36 @@ Nearest-neighbor retrieval always returns something.
 The relevance threshold provides an additional gate before generation so clearly unrelated questions can be rejected rather than passed directly to the LLM.
 
 ---
+## Automated Testing & Continuous Integration
 
+The project includes automated unit tests for
+document chunking using Pytest.
+
+Test coverage includes:
+
+- Empty and whitespace-only inputs.
+- Short document processing.
+- Overlapping chunks.
+- Maximum chunk size validation.
+- Invalid parameter handling.
+
+### Run tests locally
+
+pip install -r requirements-dev.txt
+
+python -m pytest tests/ -v
+
+### Continuous Integration
+
+GitHub Actions automatically checks Python syntax
+and executes the unit tests on pushes and pull
+requests targeting the main branch.
+
+The initial CI run passed all 10 unit tests.
+
+The tests currently cover document chunking.
+Full model inference and end-to-end RAG integration
+testing remain future work.
 ## Current Limitations
 
 - The evaluation benchmark contains only 15 queries and one document.
