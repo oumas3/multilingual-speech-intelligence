@@ -1,4 +1,5 @@
 from pathlib import Path
+from functools import lru_cache
 import re
 
 from pypdf import PdfReader
@@ -8,24 +9,19 @@ from sentence_transformers import (
     util,
 )
 
-from llm import answer_with_context
+
+@lru_cache(maxsize=1)
+def get_embedding_model():
+    """Load and cache the embedding model when needed."""
+    return SentenceTransformer("all-MiniLM-L6-v2")
 
 
-# =================================================
-# MODELS
-# =================================================
-
-print("Loading RAG models...")
-
-embedding_model = SentenceTransformer(
-    "all-MiniLM-L6-v2"
-)
-
-reranker = CrossEncoder(
-    "cross-encoder/ms-marco-MiniLM-L-6-v2"
-)
-
-print("RAG models loaded!")
+@lru_cache(maxsize=1)
+def get_reranker():
+    """Load and cache the reranking model when needed."""
+    return CrossEncoder(
+        "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    )
 
 
 # =================================================
@@ -195,7 +191,7 @@ def rerank_chunks(
         for item in retrieved
     ]
 
-    scores = reranker.predict(pairs)
+    scores = get_reranker().predict(pairs)
 
     for item, score in zip(
         retrieved,
@@ -271,7 +267,7 @@ def rag_answer(
         question,
         context
     )
-
+    from llm import answer_with_context
     return {
         "question": question,
         "answer": answer,
