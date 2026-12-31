@@ -115,7 +115,7 @@ def build_knowledge_base(pdf_path):
             "Could not create chunks from the PDF."
         )
 
-    embeddings = get_embedding_model.encode(
+    embeddings = get_embedding_model().encode(
         chunks,
         convert_to_tensor=True,
         show_progress_bar=False
