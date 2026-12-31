@@ -115,7 +115,7 @@ def build_knowledge_base(pdf_path):
             "Could not create chunks from the PDF."
         )
 
-    embeddings = embedding_model.encode(
+    embeddings = get_embedding_model.encode(
         chunks,
         convert_to_tensor=True,
         show_progress_bar=False
@@ -140,7 +140,7 @@ def retrieve_chunks(
     chunks = knowledge_base["chunks"]
     embeddings = knowledge_base["embeddings"]
 
-    question_embedding = embedding_model.encode(
+    question_embedding = get_embedding_model.encode(
         question,
         convert_to_tensor=True
     )
@@ -256,37 +256,15 @@ def rag_answer(
     # Step 4: Keep strongest evidence
     best_results = reranked[:2]
 
-    # Step 5: Build grounded context
+       # Step 5: Build grounded context
     context = "\n\n".join(
-        item["text"]
-        for item in best_results
+        item["text"] for item in best_results
     )
 
     # Step 6: Generate grounded answer
-    answer = answer_with_context(
-        question,
-        context
-    )
     from llm import answer_with_context
-    return {
-        "question": question,
-        "answer": answer,
-        "context": context,
-        "source": knowledge_base["source"],
-        "results": best_results
-    }
 
-    # Step 5: Build grounded context
-    context = "\n\n".join(
-        item["text"]
-        for item in best_results
-    )
-
-    # Step 6: Generate answer using Qwen
-    answer = answer_with_context(
-        question,
-        context
-    )
+    answer = answer_with_context(question, context)
 
     return {
         "question": question,
